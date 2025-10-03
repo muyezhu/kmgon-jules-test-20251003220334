@@ -33,8 +33,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className="min-h-screen bg-[var(--LIGHT_BACKGROUND_DEFAULT)] text-[var(--LIGHT_TEXT_PRIMARY)] antialiased">
         <Header />
+        <div className="h-16 md:h-20" aria-hidden="true" />
         {children}
         <ScrollRestoration />
         <Scripts />
