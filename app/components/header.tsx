@@ -1,18 +1,39 @@
-import { colors } from '../theme';
+import { useState, useEffect } from 'react';
 
 export function Header() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const offset = window.scrollY;
+      if (offset > 50) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   return (
     <header
-      style={{
-        backgroundColor: colors.primary.main,
-        color: colors.primary.contrastText,
-        padding: '1rem',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-      }}
+      className={`
+        fixed top-0 w-full z-50 p-4 flex justify-between items-center
+        transition-all duration-300 ease-in-out
+        ${
+          isScrolled
+            ? 'bg-[var(--LIGHT_PRIMARY_MAIN)]/80 backdrop-blur-md'
+            : 'bg-[var(--LIGHT_PRIMARY_MAIN)]/100 backdrop-blur-none'
+        }
+        text-[var(--LIGHT_PRIMARY_CONTRAST_TEXT)]
+      `}
     >
-      <h1 style={{ margin: 0, fontSize: '1.5rem' }}>KM Shop</h1>
+      <h1 className="m-0 text-2xl">KM Shop</h1>
       {/* Simple inline SVG cart icon */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -20,11 +41,11 @@ export function Header() {
         height="24"
         viewBox="0 0 24 24"
         fill="none"
-        stroke={colors.primary.contrastText}
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        aria-hidden="true" // Add aria-hidden as it's decorative
+        aria-hidden="true"
       >
         <circle cx="9" cy="21" r="1"></circle>
         <circle cx="20" cy="21" r="1"></circle>
