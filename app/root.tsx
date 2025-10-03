@@ -35,7 +35,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <Header />
-        {children}
+        <div className="pt-16">
+          {children}
+        </div>
         <ScrollRestoration />
         <Scripts />
       </body>
